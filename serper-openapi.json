@@ -1,8 +1,9 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Serper Search API",
-    "version": "1.0.0"
+    "title": "Serper Web Search API",
+    "version": "1.0.0",
+    "description": "OpenAPI specification for Serper.dev"
   },
   "servers": [
     {
@@ -12,34 +13,37 @@
   "paths": {
     "/search": {
       "post": {
-        "summary": "Search using SerperAPI (Google Results)",
+        "operationId": "serperSearch",
+        "summary": "Search the web using Serper",
+        "description": "Performs a web search via Serper.dev",
+        "tags": ["search"],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "properties": {
-                  "q": {
-                    "type": "string",
-                    "example": "latest news"
-                  }
-                },
-                "required": ["q"]
+                "$ref": "#/components/schemas/SearchRequest"
               }
             }
           }
         },
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "Successful search response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchResponse"
+                }
+              }
+            }
           }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ]
+        }
       }
     }
   },
@@ -47,7 +51,24 @@
     "securitySchemes": {
       "bearerAuth": {
         "type": "http",
-        "scheme": "bearer"
+        "scheme": "bearer",
+        "bearerFormat": "API Key"
+      }
+    },
+    "schemas": {
+      "SearchRequest": {
+        "type": "object",
+        "properties": {
+          "q": {
+            "type": "string",
+            "description": "Search query text"
+          }
+        },
+        "required": ["q"]
+      },
+      "SearchResponse": {
+        "type": "object",
+        "description": "Response object from Serper"
       }
     }
   }
